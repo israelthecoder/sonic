@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic POS System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Mobile overlay for sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar closed">
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="pos">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="nav-text">Point of Sale</span>
+                </a>
+                <a href="#" class="nav-item" data-page="inventory">
+                    <i class="fa-solid fa-box"></i>
+                    <span class="nav-text">Inventory</span>
+                </a>
+                <a href="#" class="nav-item" data-page="products">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span class="nav-text">Products</span>
+                </a>
+                <a href="#" class="nav-item" data-page="sync">
+                    <i class="fa-solid fa-sync"></i>
+                    <span class="nav-text">End of Day Sync</span>
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Point of Sale Page -->
+            <div class="page-content active" id="pos-page">
+                <div class="product-section">
+                    <div class="header">
+                        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle sidebar">
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                        </button>
+                        <h1 class="business-name">Adameji Steels</h1>
+                        <div class="personnel">
+                            <i class="fa-solid fa-user"></i>
+                            <span>Personnel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search Product">
+                    </div>
+                    
+                    <div class="products-grid" id="productsGrid">
+                <div class="product-card">
+                    <div class="product-name">Coca Cola</div>
+                    <div class="product-price">₦150.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Pepsi</div>
+                    <div class="product-price">₦150.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Fanta</div>
+                    <div class="product-price">₦150.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Sprite</div>
+                    <div class="product-price">₦150.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Water Bottle</div>
+                    <div class="product-price">₦100.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Bread</div>
+                    <div class="product-price">₦500.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Milk</div>
+                    <div class="product-price">₦800.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Eggs (Dozen)</div>
+                    <div class="product-price">₦1,200.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Rice (1kg)</div>
+                    <div class="product-price">₦1,500.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Sugar (1kg)</div>
+                    <div class="product-price">₦1,000.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Cooking Oil</div>
+                    <div class="product-price">₦1,800.00</div>
+                </div>
+                        <div class="product-card">
+                            <div class="product-name">Salt</div>
+                            <div class="product-price">₦200.00</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Section: Cart -->
+                <div class="cart-section">
+                    <div class="cart-header">
+                        <h2>Cart</h2>
+                        <div class="cart-count" id="cartCount">0</div>
+                    </div>
+                    
+                    <div class="cart-items" id="cartItems">
+                        <div class="empty-cart">
+                            <div class="empty-cart-icon">🛒</div>
+                            <p>Your cart is empty</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-footer">
+                        <div class="cart-summary">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">₦0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax (10%):</span>
+                                <span id="tax">₦0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="total">₦0.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="cart-actions">
+                            <button class="btn btn-secondary" id="clearCart">Clear Cart</button>
+                            <button class="btn btn-primary" id="checkout">Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Page -->
+            <div class="page-content" id="inventory-page">
+                <div class="page-wrapper">
+                    <div class="header">
+                        <button class="hamburger-btn" id="hamburgerBtn2" aria-label="Toggle sidebar">
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                        </button>
+                        <h1 class="business-name">Adameji Steels</h1>
+                        <div class="personnel">
+                            <i class="fa-solid fa-user"></i>
+                            <span>Personnel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="inventory-content">
+                    <div class="inventory-stats">
+                        <div class="stat-card">
+                            <i class="fa-solid fa-box"></i>
+                            <div class="stat-info">
+                                <div class="stat-label">Total Items</div>
+                                <div class="stat-value">156</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <div class="stat-info">
+                                <div class="stat-label">Low Stock</div>
+                                <div class="stat-value">12</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fa-solid fa-check"></i>
+                            <div class="stat-info">
+                                <div class="stat-label">In Stock</div>
+                                <div class="stat-value">144</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="inventory-table-container">
+                        <div class="table-header">
+                            <input type="text" class="search-input" placeholder="Search inventory...">
+                            <button class="btn btn-primary">Add Item</button>
+                        </div>
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>SKU</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Coca Cola</td>
+                                    <td>CC-001</td>
+                                    <td>45</td>
+                                    <td>₦150.00</td>
+                                    <td><span class="status-badge in-stock">In Stock</span></td>
+                                    <td>
+                                        <button class="action-btn">Edit</button>
+                                        <button class="action-btn danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Pepsi</td>
+                                    <td>PP-002</td>
+                                    <td>8</td>
+                                    <td>₦150.00</td>
+                                    <td><span class="status-badge low-stock">Low Stock</span></td>
+                                    <td>
+                                        <button class="action-btn">Edit</button>
+                                        <button class="action-btn danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Bread</td>
+                                    <td>BR-003</td>
+                                    <td>23</td>
+                                    <td>₦500.00</td>
+                                    <td><span class="status-badge in-stock">In Stock</span></td>
+                                    <td>
+                                        <button class="action-btn">Edit</button>
+                                        <button class="action-btn danger">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!-- Products Edit Page -->
+            <div class="page-content" id="products-page">
+                <div class="page-wrapper">
+                    <div class="header">
+                        <button class="hamburger-btn" id="hamburgerBtn3" aria-label="Toggle sidebar">
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                        </button>
+                        <h1 class="business-name">Adameji Steels</h1>
+                        <div class="personnel">
+                            <i class="fa-solid fa-user"></i>
+                            <span>Personnel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="products-edit-content">
+                    <div class="products-edit-header">
+                        <input type="text" class="search-input" placeholder="Search products...">
+                        <button class="btn btn-primary">Add New Product</button>
+                    </div>
+                    
+                    <div class="products-edit-grid">
+                        <div class="product-edit-card">
+                            <div class="product-edit-image">📦</div>
+                            <div class="product-edit-info">
+                                <h3>Coca Cola</h3>
+                                <p class="product-edit-sku">SKU: CC-001</p>
+                                <p class="product-edit-price">₦150.00</p>
+                            </div>
+                            <div class="product-edit-actions">
+                                <button class="btn-icon" title="Edit">✏️</button>
+                                <button class="btn-icon" title="Delete">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="product-edit-card">
+                            <div class="product-edit-image">📦</div>
+                            <div class="product-edit-info">
+                                <h3>Pepsi</h3>
+                                <p class="product-edit-sku">SKU: PP-002</p>
+                                <p class="product-edit-price">₦150.00</p>
+                            </div>
+                            <div class="product-edit-actions">
+                                <button class="btn-icon" title="Edit">✏️</button>
+                                <button class="btn-icon" title="Delete">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="product-edit-card">
+                            <div class="product-edit-image">📦</div>
+                            <div class="product-edit-info">
+                                <h3>Bread</h3>
+                                <p class="product-edit-sku">SKU: BR-003</p>
+                                <p class="product-edit-price">₦500.00</p>
+                            </div>
+                            <div class="product-edit-actions">
+                                <button class="btn-icon" title="Edit">✏️</button>
+                                <button class="btn-icon" title="Delete">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!-- End of Day Sync Page -->
+            <div class="page-content" id="sync-page">
+                <div class="page-wrapper">
+                    <div class="header">
+                        <button class="hamburger-btn" id="hamburgerBtn4" aria-label="Toggle sidebar">
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                        </button>
+                        <h1 class="business-name">Adameji Steels</h1>
+                        <div class="personnel">
+                            <i class="fa-solid fa-user"></i>
+                            <span>Personnel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="sync-content">
+                    <div class="sync-summary">
+                        <div class="summary-card">
+                            <div class="summary-card-header">
+                                <h3>Today's Summary</h3>
+                                <span class="date-badge">Dec 15, 2024</span>
+                            </div>
+                            <div class="summary-stats">
+                                <div class="summary-stat">
+                                    <span class="summary-label">Total Sales</span>
+                                    <span class="summary-value">₦45,230.00</span>
+                                </div>
+                                <div class="summary-stat">
+                                    <span class="summary-label">Transactions</span>
+                                    <span class="summary-value">127</span>
+                                </div>
+                                <div class="summary-stat">
+                                    <span class="summary-label">Items Sold</span>
+                                    <span class="summary-value">342</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sync-actions">
+                        <div class="sync-action-card">
+                            <div class="sync-icon">☁️</div>
+                            <h3>Sync to Cloud</h3>
+                            <p>Upload today's data to cloud storage</p>
+                            <button class="btn btn-primary">Sync Now</button>
+                        </div>
+                        <div class="sync-action-card">
+                            <div class="sync-icon">📊</div>
+                            <h3>Generate Report</h3>
+                            <p>Create detailed sales report</p>
+                            <button class="btn btn-secondary">Generate</button>
+                        </div>
+                        <div class="sync-action-card">
+                            <div class="sync-icon">💾</div>
+                            <h3>Backup Data</h3>
+                            <p>Create local backup of all data</p>
+                            <button class="btn btn-secondary">Backup</button>
+                        </div>
+                    </div>
+                    
+                    <div class="sync-history">
+                        <h3>Recent Syncs</h3>
+                        <div class="history-list">
+                            <div class="history-item">
+                                <div class="history-info">
+                                    <span class="history-date">Dec 14, 2024 - 11:45 PM</span>
+                                    <span class="history-status success">✓ Synced Successfully</span>
+                                </div>
+                                <span class="history-amount">₦38,450.00</span>
+                            </div>
+                            <div class="history-item">
+                                <div class="history-info">
+                                    <span class="history-date">Dec 13, 2024 - 11:50 PM</span>
+                                    <span class="history-status success">✓ Synced Successfully</span>
+                                </div>
+                                <span class="history-amount">₦42,100.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
+
