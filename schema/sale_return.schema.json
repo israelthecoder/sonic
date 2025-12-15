@@ -1,0 +1,50 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Sale Return",
+    "description": "Sale return schema for POS system",
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique return identifier"
+      },
+      "saleId": {
+        "type": "string",
+        "description": "Original sale ID being returned"
+      },
+      "reason": {
+        "type": "string",
+        "description": "Reason for return",
+        "maxLength": 500
+      },
+      "returnType": {
+        "type": "string",
+        "enum": ["return", "exchange", "cash_refund"],
+        "default": "return",
+        "description": "Type of return"
+      },
+      "originalTotal": {
+        "type": "number",
+        "description": "Original sale total",
+        "minimum": 0
+      },
+      "adjustedTotal": {
+        "type": "number",
+        "description": "Adjusted total after return/exchange",
+        "minimum": 0
+      },
+      "refundAmount": {
+        "type": "number",
+        "description": "Amount refunded to customer",
+        "minimum": 0,
+        "default": 0
+      },
+      "createdAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Return creation timestamp"
+      }
+    },
+    "required": ["saleId", "returnType", "originalTotal", "adjustedTotal"],
+    "additionalProperties": false
+  }

@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Cart",
+  "description": "Shopping cart schema for POS system",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique cart identifier"
+    },
+    "items": {
+      "type": "array",
+      "description": "Cart items",
+      "items": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "description": "Product identifier"
+          },
+          "name": {
+            "type": "string",
+            "description": "Product name"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Item quantity",
+            "minimum": 1
+          },
+          "unitPrice": {
+            "type": "number",
+            "description": "Price per unit",
+            "minimum": 0
+          },
+          "totalPrice": {
+            "type": "number",
+            "description": "Total price for this item",
+            "minimum": 0
+          }
+        },
+        "required": ["productId", "name", "quantity", "unitPrice", "totalPrice"],
+        "additionalProperties": false
+      }
+    },
+    "subtotal": {
+      "type": "number",
+      "description": "Subtotal before tax",
+      "minimum": 0,
+      "default": 0
+    },
+    "total": {
+      "type": "number",
+      "description": "Total amount including tax",
+      "minimum": 0,
+      "default": 0
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp"
+    }
+  },
+  "required": ["id", "items", "subtotal", "total"],
+  "additionalProperties": false
+}

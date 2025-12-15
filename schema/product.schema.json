@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Product",
+  "description": "Product schema for POS system",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique product identifier"
+    },
+    "name": {
+      "type": "string",
+      "description": "Product name",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "price": {
+      "type": "number",
+      "description": "Product price",
+      "minimum": 0
+    },
+    "description": {
+      "type": "string",
+      "description": "Product description",
+      "maxLength": 1000
+    },
+    "quantity": {
+      "type": "integer",
+      "description": "Product quantity",
+      "minimum": 0,
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": ["in_stock", "low_stock", "out_of_stock", "discontinued"],
+      "description": "Product status"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp"
+    }
+  },
+  "required": ["name", "price"],
+  "additionalProperties": false
+}

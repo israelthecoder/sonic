@@ -1,0 +1,66 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Sales Report",
+    "description": "Sales report schema for POS system",
+    "type": "object",
+    "properties": {
+      "totalSales": {
+        "type": "number",
+        "description": "Total sales amount",
+        "minimum": 0
+      },
+      "totalTransactions": {
+        "type": "integer",
+        "description": "Total number of transactions",
+        "minimum": 0
+      },
+      "averageSaleAmount": {
+        "type": "number",
+        "description": "Average sale amount",
+        "minimum": 0
+      },
+      "dateRange": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": ["startDate", "endDate"]
+      },
+      "productPerformance": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "productId": {
+              "type": "string"
+            },
+            "productName": {
+              "type": "string"
+            },
+            "totalQuantitySold": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "totalRevenue": {
+              "type": "number",
+              "minimum": 0
+            },
+            "timesSold": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": ["productId", "productName", "totalQuantitySold", "totalRevenue", "timesSold"]
+        }
+      }
+    },
+    "required": ["totalSales", "totalTransactions", "averageSaleAmount", "dateRange", "productPerformance"],
+    "additionalProperties": false
+  }

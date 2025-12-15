@@ -1,0 +1,61 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Sale",
+    "description": "Sale schema for POS system",
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique sale identifier"
+      },
+      "cartId": {
+        "type": "string",
+        "description": "Cart ID that was converted to sale"
+      },
+      "customerName": {
+        "type": "string",
+        "description": "Customer name",
+        "maxLength": 200
+      },
+      "subtotal": {
+        "type": "number",
+        "description": "Sale subtotal before tax",
+        "minimum": 0
+      },
+      "tax": {
+        "type": "number",
+        "description": "Tax amount",
+        "minimum": 0,
+        "default": 0
+      },
+      "total": {
+        "type": "number",
+        "description": "Total sale amount including tax",
+        "minimum": 0
+      },
+      "paymentMethod": {
+        "type": "string",
+        "enum": ["cash"],
+        "default": "cash",
+        "description": "Payment method used"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["completed", "returned", "partially_returned"],
+        "default": "completed",
+        "description": "Sale status"
+      },
+      "createdAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Sale creation timestamp"
+      },
+      "updatedAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Last update timestamp"
+      }
+    },
+    "required": ["cartId", "subtotal", "total"],
+    "additionalProperties": false
+  }
